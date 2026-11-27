@@ -1,0 +1,175 @@
+
+
+/* กำหนดรูปแบบพื้นฐาน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* รูปแบบหน้าเว็บไซต์ */
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: #f0f4f8;
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ส่วนหัวเว็บไซต์ */
+#main-header {
+    background-color: #3157a4;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+#main-header h1 {
+    font-size: 28px;
+}
+
+#main-header span {
+    color: #ffdf70;
+    margin-left: 8px;
+}
+
+/* กล่องฟอร์มหลัก */
+.form-container {
+    width: 80%;
+    max-width: 700px;
+    background-color: #ffffff;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* กลุ่มข้อมูล */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* หัวข้อ Label */
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* เครื่องหมายจำเป็น */
+.form-group span,
+.required-note span {
+    color: #e53935;
+    font-weight: bold;
+}
+
+/* Fieldset */
+fieldset {
+    border: 1px solid #ccd5e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+legend {
+    font-weight: bold;
+    color: #3157a4;
+    padding: 0 10px;
+}
+
+/* ช่องกรอกข้อมูล */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #bfc9d6;
+    border-radius: 6px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+/* เมื่อคลิกช่องกรอกข้อมูล */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #3157a4;
+    box-shadow: 0 0 5px rgba(49, 87, 164, 0.3);
+}
+
+/* ปุ่ม */
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-submit,
+.btn-reset {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: 'Sarabun', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* ปุ่มลงทะเบียน */
+.btn-submit {
+    background-color: #3157a4;
+    color: white;
+}
+
+.btn-submit:hover {
+    background-color: #203d7b;
+}
+
+/* ปุ่มล้างข้อมูล */
+.btn-reset {
+    background-color: #e0e0e0;
+    color: #333333;
+}
+
+.btn-reset:hover {
+    background-color: #bdbdbd;
+}
+
+/* ข้อความหมายเหตุ */
+.required-note {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: right;
+}
+
+/* ส่วนท้ายเว็บไซต์ */
+#main-footer {
+    background-color: #263750;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* รองรับหน้าจอมือถือ */
+@media screen and (max-width: 600px) {
+    .form-container {
+        width: 95%;
+        padding: 18px;
+    }
+
+    #main-header h1 {
+        font-size: 21px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-reset {
+        width: 100%;
+    }
+}

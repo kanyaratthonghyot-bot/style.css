@@ -1,125 +1,135 @@
 
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบลงทะเบียนนักศึกษาใหม่</title>
+    <title>แบบฟอร์มลงทะเบียนนักศึกษาใหม่</title>
+
+    <!-- เชื่อมต่อ CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- ส่วนหัวเว็บไซต์ -->
-    <header>
-        <h1>ระบบลงทะเบียนนักศึกษาใหม่</h1>
-        <p>กรุณากรอกข้อมูลให้ครบถ้วนเพื่อสมัครเป็นนักศึกษาใหม่</p>
+    <header id="main-header">
+        <h1>แบบฟอร์มลงทะเบียน<span>นักศึกษาใหม่</span></h1>
+        <p>ยินดีต้อนรับเข้าสู่การสมัครเรียน</p>
     </header>
 
-    <!-- เนื้อหาหลัก -->
-    <main>
+    <!-- กล่องฟอร์มหลัก -->
+    <div class="form-container">
 
-        <form>
+        <form action="#" method="post">
 
-            <!-- หมวดที่ 1 ข้อมูลการเข้าสู่ระบบ -->
             <fieldset>
-                <legend>หมวดที่ 1: ข้อมูลการเข้าสู่ระบบ</legend>
+                <legend>ข้อมูลส่วนตัว</legend>
 
-                <label for="username">ชื่อผู้ใช้ (Username):</label>
-                <input type="text" id="username" name="username" required>
-                <br><br>
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล <span>*</span></label>
+                    <input type="text" name="fullname"
+                        placeholder="กรอกชื่อและนามสกุล" required>
+                </div>
 
-                <label for="password">รหัสผ่าน (Password):</label>
-                <input type="password" id="password" name="password" required>
-                <br><br>
+                <div class="form-group">
+                    <label>เลขประจำตัวประชาชน <span>*</span></label>
+                    <input type="text" name="idcard"
+                        maxlength="13" placeholder="กรอกเลข 13 หลัก" required>
+                </div>
 
+                <div class="form-group">
+                    <label>วันเดือนปีเกิด</label>
+                    <input type="date" name="birthday">
+                </div>
+
+                <div class="form-group">
+                    <label>เพศ</label>
+                    <select name="gender">
+                        <option value="">-- เลือกเพศ --</option>
+                        <option value="ชาย">ชาย</option>
+                        <option value="หญิง">หญิง</option>
+                        <option value="ไม่ระบุ">ไม่ระบุ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์ <span>*</span></label>
+                    <input type="tel" name="phone"
+                        placeholder="08XXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" name="email"
+                        placeholder="example@email.com">
+                </div>
             </fieldset>
 
-            <br>
-
-            <!-- หมวดที่ 2 ข้อมูลส่วนตัว -->
             <fieldset>
-                <legend>หมวดที่ 2: ข้อมูลส่วนตัว</legend>
+                <legend>ข้อมูลการศึกษา</legend>
 
-                <label for="fullname">ชื่อ-นามสกุล:</label>
-                <input type="text" id="fullname" name="fullname"
-                placeholder="เช่น นายสมชาย ใจดี">
-                <br><br>
+                <div class="form-group">
+                    <label>ระดับการศึกษา <span>*</span></label>
+                    <select name="level" required>
+                        <option value="">-- เลือกระดับการศึกษา --</option>
+                        <option value="ปวช.">ประกาศนียบัตรวิชาชีพ (ปวช.)</option>
+                        <option value="ปวส.">ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)</option>
+                    </select>
+                </div>
 
-                <label for="email">อีเมล:</label>
-                <input type="email" id="email" name="email">
-                <br><br>
+                <div class="form-group">
+                    <label>สาขาวิชา <span>*</span></label>
+                    <select name="major" required>
+                        <option value="">-- เลือกสาขาวิชา --</option>
+                        <option value="เทคโนโลยีสารสนเทศ">เทคโนโลยีสารสนเทศ</option>
+                        <option value="คอมพิวเตอร์ธุรกิจ">คอมพิวเตอร์ธุรกิจ</option>
+                        <option value="การบัญชี">การบัญชี</option>
+                        <option value="การตลาด">การตลาด</option>
+                    </select>
+                </div>
 
-                <label for="birthday">วัน/เดือน/ปีเกิด:</label>
-                <input type="date" id="birthday" name="birthday">
-                <br><br>
-
-                <label>เพศ:</label>
-                <input type="radio" id="male" name="gender" value="ชาย">
-                <label for="male">ชาย</label>
-
-                <input type="radio" id="female" name="gender" value="หญิง">
-                <label for="female">หญิง</label>
-
-                <input type="radio" id="other" name="gender" value="อื่นๆ">
-                <label for="other">อื่นๆ</label>
-                <br><br>
-
+                <div class="form-group">
+                    <label>ชื่อสถานศึกษาเดิม</label>
+                    <input type="text" name="school"
+                        placeholder="กรอกชื่อสถานศึกษาเดิม">
+                </div>
             </fieldset>
 
-            <br>
-
-            <!-- หมวดที่ 3 ข้อมูลการศึกษาและอื่นๆ -->
             <fieldset>
-                <legend>หมวดที่ 3: ข้อมูลการศึกษา</legend>
+                <legend>ที่อยู่ปัจจุบัน</legend>
 
-                <label for="level">ระดับชั้น:</label>
-                <select id="level" name="level">
-                    <option value="">-- กรุณาเลือกระดับชั้น --</option>
-                    <option value="ปวช.1">ปวช.1</option>
-                    <option value="ปวช.2">ปวช.2</option>
-                    <option value="ปวช.3">ปวช.3</option>
-                    <option value="ปวส.1">ปวส.1</option>
-                    <option value="ปวส.2">ปวส.2</option>
-                </select>
-                <br><br>
-
-                <label>ความสนใจเพิ่มเติม:</label>
-                <br>
-
-                <input type="checkbox" id="web" name="interest" value="Web Design">
-                <label for="web">Web Design</label>
-                <br>
-
-                <input type="checkbox" id="database" name="interest" value="Database">
-                <label for="database">Database</label>
-                <br>
-
-                <input type="checkbox" id="coding" name="interest" value="Coding">
-                <label for="coding">Coding</label>
-                <br><br>
-
-                <label for="address">ที่อยู่ปัจจุบัน:</label>
-                <br>
-                <textarea id="address" name="address"
-                rows="4" cols="50"></textarea>
-                <br><br>
-
+                <div class="form-group">
+                    <label>ที่อยู่</label>
+                    <textarea name="address" rows="4"
+                        placeholder="กรอกที่อยู่ปัจจุบัน"></textarea>
+                </div>
             </fieldset>
 
-            <br>
+            <!-- ปุ่มควบคุม -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit">
+                    ลงทะเบียน
+                </button>
 
-            <!-- ปุ่มดำเนินการ -->
-            <button type="submit">ลงทะเบียน</button>
-            <button type="reset">ล้างข้อมูล</button>
+                <button type="reset" class="btn-reset">
+                    ล้างข้อมูล
+                </button>
+            </div>
+
+            <p class="required-note">
+                <span>*</span> หมายถึงข้อมูลที่จำเป็นต้องกรอก
+            </p>
 
         </form>
-
-    </main>
+    </div>
 
     <!-- ส่วนท้ายเว็บไซต์ -->
-    <footer>
-        <p>สงวนลิขสิทธิ์ 2026 แผนกวิชาเทคโนโลยีสารสนเทศ
-        วิทยาลัยเทคนิคสุราษฎร์ธานี</p>
+    <footer id="main-footer">
+        <p>© 2026 Student Registration System</p>
+        <p>ระบบลงทะเบียนนักศึกษาใหม่</p>
     </footer>
 
 </body>
 </html>
+
